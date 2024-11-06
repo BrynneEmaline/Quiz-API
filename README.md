@@ -74,12 +74,12 @@ The QuizRequestDto is used to create a new quiz with associated questions and an
 
 ```json
 {
-    "name": "String",                   // Required, unique name for the quiz
-    "questions": [{                     // List of QuestionRequestDto objects
-        "text": "String",               // Required, text of the question
-        "answers": [{                   // List of AnswerRequestDto objects
-            "text": "String",           // Required, text of the answer
-            "correct": "boolean"        // Optional, whether the answer is correct
+    "name": "String",
+    "questions": [{
+        "text": "String",
+        "answers": [{
+            "text": "String",
+            "correct": "boolean"
         }]
     }]
 }
@@ -91,10 +91,10 @@ The QuestionRequestDto is used to add a new question to an existing quiz.
 
 ``` json
 {
-    "text": "String",                   // Required, text of the question
-    "answers": [{                       // List of AnswerRequestDto objects
-        "text": "String",               // Required, text of the answer
-        "correct": "boolean"            // Optional, whether the answer is correct
+    "text": "String",
+    "answers": [{
+        "text": "String",
+        "correct": "boolean"
     }]
 }
 ```
@@ -105,8 +105,8 @@ The AnswerRequestDto is used to add an answer option for a question.
 
 ``` json
 {
-    "text": "String",                   // Required, text of the answer
-    "correct": "boolean"                // Optional, whether the answer is correct
+    "text": "String",
+    "correct": "boolean"
 }
 ```
 
@@ -126,7 +126,7 @@ Returns a list of all `Quiz` objects in the database. Each `Quiz` object will co
 
 ### `POST quiz`
 
-Creates a new `Quiz`. If any required fields are missing or the `name` provided is already taken, an error should be sent in lieu of a response. This endpoint should create the new `Quiz` in the database as well as any nested `Question` and `Answer` objects. The `Question` objects need to be correctly associated with the `Quiz` created and the `Answer` objects should be correctly associated with their `Question`. This means that the foreign keys saved in the database need to point to the correct primary keys.
+Creates a new `Quiz`. If any required fields are missing or the `name` provided is already taken, an error should be sent in lieu of a response. This endpoint should create the new `Quiz` in the database as well as any nested `Question` and `Answer` objects. The `Question` objects need to be correctly associated with the `Quiz` created and the `Answer` objects should be correctly associated with their `Question`. This means that the foreign keys saved in the database need to point to the correct primary keys. If a `Quiz` with the provided name already exists, but is "deleted", then re-activate the `Quiz` by setting its "deleted" boolean to false and save the new nested `Question` and `Answer` objects to the `Quiz`.
 
 #### Request
 
