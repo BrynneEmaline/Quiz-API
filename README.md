@@ -12,7 +12,6 @@ This Quiz API contains 3 entities: `Quiz`, `Question`, and `Answer`. Each have a
 An entity relationship diagram is provided below that represents the database used by the Quiz API:
 ![quiz-api ERD](image.png)
 
-
 A data transfer object representing the basic response for each entity type is provided in the skeleton. Notice that the DTOs are slightly different than the entities. This is intentional and is done in order to avoid infinite recursion when serializing to JSON. The student will need to add more DTOs and when they do will also need to add more functionality to their mapper interfaces. (HINT: you will at the minimum need to add a QuizRequestDto)
 
 ---
@@ -75,18 +74,14 @@ The QuizRequestDto is used to create a new quiz with associated questions and an
 
 ```json
 {
-    "name": "String",                  // Required, unique name for the quiz
-    "questions": [                      // List of QuestionRequestDto objects
-        {
-            "text": "String",           // Required, text of the question
-            "answers": [                // List of AnswerRequestDto objects
-                {
-                    "text": "String",   // Required, text of the answer
-                    "correct": "boolean"// Optional, whether the answer is correct
-                }
-            ]
-        }
-    ]
+    "name": "String",                   // Required, unique name for the quiz
+    "questions": [{                     // List of QuestionRequestDto objects
+        "text": "String",               // Required, text of the question
+        "answers": [{                   // List of AnswerRequestDto objects
+            "text": "String",           // Required, text of the answer
+            "correct": "boolean"        // Optional, whether the answer is correct
+        }]
+    }]
 }
 ```
 
@@ -97,12 +92,10 @@ The QuestionRequestDto is used to add a new question to an existing quiz.
 ``` json
 {
     "text": "String",                   // Required, text of the question
-    "answers": [                        // List of AnswerRequestDto objects
-        {
-            "text": "String",           // Required, text of the answer
-            "correct": "boolean"        // Optional, whether the answer is correct
-        }
-    ]
+    "answers": [{                       // List of AnswerRequestDto objects
+        "text": "String",               // Required, text of the answer
+        "correct": "boolean"            // Optional, whether the answer is correct
+    }]
 }
 ```
 
