@@ -2,12 +2,12 @@ package com.cooksys.quiz_api.controllers;
 
 import java.util.List;
 
-import com.cooksys.quiz_api.dtos.QuizResponseDto;
-import com.cooksys.quiz_api.services.QuizService;
-
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.cooksys.quiz_api.dtos.QuizResponseDto;
+import com.cooksys.quiz_api.services.QuizService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -22,7 +22,7 @@ public class QuizController {
   public List<QuizResponseDto> getAllQuizzes() {
     return quizService.getAllQuizzes();
   }
-  
+
   // TODO: Implement the remaining 6 endpoints from the documentation.
 
 }
