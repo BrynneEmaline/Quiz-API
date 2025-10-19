@@ -12,6 +12,4 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface AnswerRepository extends JpaRepository<Answer, Long> {
 
-  // TODO: Do you need any derived queries? If so add them here.
-
 }

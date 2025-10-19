@@ -2,6 +2,7 @@ package com.cooksys.quiz_api.mappers;
 
 import java.util.List;
 
+import com.cooksys.quiz_api.dtos.QuizRequestDto;
 import org.mapstruct.Mapper;
 
 import com.cooksys.quiz_api.dtos.QuizResponseDto;
@@ -13,5 +14,7 @@ public interface QuizMapper {
   QuizResponseDto entityToDto(Quiz entity);
 
   List<QuizResponseDto> entitiesToDtos(List<Quiz> entities);
+
+  Quiz dtoToEntity(QuizRequestDto quizRequestDto);
 
 }
